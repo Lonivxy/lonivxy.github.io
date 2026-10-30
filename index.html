@@ -55,6 +55,8 @@
   <link rel="stylesheet" href="assets/css/main.css?v=20261019c" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261019c" />
 
+  <link rel="stylesheet" href="assets/css/halloween.css?v=20261030" />
+
   <noscript>
     <link rel="stylesheet" href="assets/css/noscript.css?v=20261019c" />
     <style>
@@ -72,8 +74,16 @@
   <canvas id="trail"></canvas>
   <canvas id="sakura"></canvas>
 
+  <div class="halloween-decor" aria-hidden="true">
+    <svg class="halloween-web web-left" viewBox="0 0 180 180" fill="none"><path d="M0 0H180M0 0V180M0 0L180 180M0 0L180 75M0 0L75 180M0 37Q22 22 37 0M0 75Q42 42 75 0M0 115Q64 64 115 0M0 155Q85 85 155 0" /></svg>
+    <svg class="halloween-web web-right" viewBox="0 0 180 180" fill="none"><path d="M0 0H180M0 0V180M0 0L180 180M0 0L180 75M0 0L75 180M0 37Q22 22 37 0M0 75Q42 42 75 0M0 115Q64 64 115 0M0 155Q85 85 155 0" /></svg>
+    <svg class="bat bat-one" viewBox="0 0 100 48"><path d="M50 16 43 8 41 16C28 3 13 5 1 15c13-1 16 7 17 13 5-6 13-5 16 4 4-5 10-4 16 5 6-9 12-10 16-5 3-9 11-10 16-4 1-6 4-14 17-13C87 5 72 3 59 16L57 8Z"/></svg>
+    <svg class="bat bat-two" viewBox="0 0 100 48"><path d="M50 16 43 8 41 16C28 3 13 5 1 15c13-1 16 7 17 13 5-6 13-5 16 4 4-5 10-4 16 5 6-9 12-10 16-5 3-9 11-10 16-4 1-6 4-14 17-13C87 5 72 3 59 16L57 8Z"/></svg>
+  </div>
+
   <div id="wrapper">
     <header id="header">
+      <div class="season-greeting">✦ &nbsp; Happy Halloween &nbsp; ✦</div>
       <div class="icon">
         <img
           src="assets/images/avatar-176.webp"
@@ -138,6 +148,7 @@
     </header>
 
     <footer id="footer">
+      <div class="pumpkin" aria-hidden="true">🎃 <span>trick or treat</span> 🎃</div>
       <p class="copyright">© 2024 - <span id="year">2026</span> Lonivxy.</p>
       <p class="copyright">
         "I leave pieces of myself in every silence, hoping someone will hear them."
