@@ -1,0 +1,83 @@
+/* Christmas decorations layered over the original personal homepage. */
+#bg-wallpaper::after { background: linear-gradient(135deg, rgba(8, 33, 30, .7), rgba(20, 25, 40, .5) 50%, rgba(40, 17, 30, .7)); }
+.christmas-decor { position: fixed; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.fairy-lights { display: flex; justify-content: space-around; border-top: 2px solid #40634f; padding: 0 8px; }
+.fairy-lights i { width: 9px; height: 16px; border-radius: 3px 3px 50% 50%; background: #ffdd94; color: #ffdd94; box-shadow: 0 3px 15px currentColor; animation: christmas-glow 3s ease-in-out infinite alternate; }
+.fairy-lights i:nth-child(3n) { background: #ed8791; color: #ed8791; animation-delay: -1s; }
+.fairy-lights i:nth-child(3n + 1) { background: #9edfc3; color: #9edfc3; animation-delay: -2s; }
+.ornament { position: absolute; top: 0; color: #ffe3a4; font-size: 44px; padding-top: 70px; text-shadow: 0 0 20px #b88b46; }
+.ornament::before { content: ''; position: absolute; top: 0; left: 50%; height: 80px; width: 1px; background: #d6bd8a; }
+.ornament-left { left: 7%; }
+.ornament-right { right: 7%; padding-top: 110px; }
+.ornament-right::before { height: 120px; }
+.snowflake { position: absolute; color: #e3fff5; opacity: .6; font-size: 28px; animation: snow-drift 6s ease-in-out infinite; }
+.snowflake-one { left: 17%; top: 40%; }
+.snowflake-two { right: 15%; top: 58%; font-size: 20px; animation-delay: -3s; }
+.season-greeting { color: #ffe6b7; font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; margin-bottom: 1.1rem; text-shadow: 0 0 14px #96783e; }
+#header .icon .logo { display: block; box-shadow: 0 0 25px rgba(140, 225, 184, .3); }
+.hfsticky { background-image: linear-gradient(90deg, #b7ebcf, #fff0c4, #efafb7); }
+#header nav ul.link-grid { border-color: rgba(190, 224, 195, .55); background: rgba(20, 49, 41, .4); }
+.glow-grid li a::before { background: rgba(160, 226, 186, .35); }
+/* Keep enough room around the existing blurred hover glow. */
+#header nav ul.link-grid { padding: 18px; gap: 16px; }
+#header nav .link-grid li a { padding: 8px 16px; }
+@media screen and (max-width: 736px) {
+  #header nav ul.link-grid { padding: 16px; gap: 14px; }
+  #header nav .link-grid li a { padding: 10px 12px; }
+}
+.christmas-wish { color: #ffe6b7; margin-bottom: .65rem; font-size: 1.1rem; }
+.christmas-wish span { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; vertical-align: middle; margin: 0 .4rem; }
+@keyframes christmas-glow { to { opacity: .55; box-shadow: 0 2px 6px currentColor; } }
+@keyframes snow-drift { 50% { transform: translateY(-12px) rotate(15deg); } }
+@media screen and (max-width: 736px) { .ornament { font-size: 28px; } .ornament-left { left: 4%; } .ornament-right { right: 4%; } .snowflake-one { left: 5%; } .snowflake-two { right: 5%; } .season-greeting { margin-bottom: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .fairy-lights i, .snowflake { animation: none; } }
+.santa-hat { position: absolute; width: 85px; height: 60px; top: -33px; right: -13px; transform: rotate(15deg); filter: drop-shadow(0 3px 5px #182920); }
+#header .icon { position: relative; }
+.christmas-corner { width: min(100%, 520px); margin: 3rem auto 1.5rem; padding: 1.5rem 1.5rem 1rem; text-align: center; border: 1px solid #a9d8bc55; border-radius: 22px; background: linear-gradient(145deg, #143e35d9, #241d2cdd); box-shadow: 0 15px 60px #0003; }
+.tree-scene { width: 190px; margin: -1rem auto 0; }
+.tree-scene svg { display: block; width: 100%; }
+.christmas-corner .christmas-eyebrow { color: #e8ca91; font-size: .65rem; letter-spacing: .18em; margin: .6rem 0 1rem; }
+.christmas-corner h2 { font-family: 'LoveIsFree', cursive; font-size: 1.6rem; text-transform: none; letter-spacing: .02em; margin: 0 0 .8rem; color: #fff0d9; }
+#christmas-countdown { color: #bdebd6; font-size: .9rem; margin-bottom: 1.2rem; }
+#open-gift { border: 1px solid #e9c687; background: #f4dca4; color: #263b30 !important; border-radius: 30px; font-size: .7rem; box-shadow: 0 0 20px #ffd58722; }
+#open-gift:hover { background: #fff0cd; }
+#open-gift[hidden] { display: none; }
+#gift-message { min-height: 3em; margin: 1.1rem 0 0; font-size: .9rem; color: #f0d6db; }
+@media screen and (max-width: 480px) { .christmas-corner { padding: 1rem; } .tree-scene { width: 155px; } .christmas-corner h2 { font-size: 1.35rem; } }
+
+/* Override the template divider and fixed link metrics, not the glow. */
+#header nav.use-middle::after { content: none; }
+#header nav ul.link-grid { padding: 20px; gap: 20px; }
+#header nav .link-grid li { min-width: 0; height: auto; }
+#header nav .link-grid li a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 48px;
+  line-height: 1.4;
+  padding: 12px 16px;
+}
+#header nav .link-grid .brand-icon { margin-right: 0; }
+@media screen and (max-width: 736px) {
+  #header nav ul.link-grid { padding: 18px; gap: 18px; }
+}
+.christmas-snow { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.christmas-snow i {
+  position: absolute; top: -12px; left: var(--x);
+  width: var(--size); height: var(--size); border-radius: 50%;
+  background: #fff; opacity: var(--alpha);
+  animation: snowfall var(--duration) var(--delay) linear infinite;
+}
+@keyframes snowfall { to { transform: translate3d(40px, calc(100vh + 24px), 0); } }
+@media (prefers-reduced-motion: reduce) { .christmas-snow { display: none; } }
+
+/* Desktop navigation has one row; an implicit empty second row adds bottom space. */
+@media screen and (min-width: 737px) {
+  #header nav ul.link-grid { grid-template-rows: auto; }
+}
+
+#header nav .link-grid li a { font-size: 1.05rem; }

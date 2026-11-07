@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="assets/css/main.css?v=20261019c" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261019c" />
 
-  <link rel="stylesheet" href="assets/css/halloween.css?v=20261030" />
+  <link rel="stylesheet" href="assets/css/christmas.css?v=20261107h" />
 
   <noscript>
     <link rel="stylesheet" href="assets/css/noscript.css?v=20261019c" />
@@ -74,17 +74,19 @@
   <canvas id="trail"></canvas>
   <canvas id="sakura"></canvas>
 
-  <div class="halloween-decor" aria-hidden="true">
-    <svg class="halloween-web web-left" viewBox="0 0 180 180" fill="none"><path d="M0 0H180M0 0V180M0 0L180 180M0 0L180 75M0 0L75 180M0 37Q22 22 37 0M0 75Q42 42 75 0M0 115Q64 64 115 0M0 155Q85 85 155 0" /></svg>
-    <svg class="halloween-web web-right" viewBox="0 0 180 180" fill="none"><path d="M0 0H180M0 0V180M0 0L180 180M0 0L180 75M0 0L75 180M0 37Q22 22 37 0M0 75Q42 42 75 0M0 115Q64 64 115 0M0 155Q85 85 155 0" /></svg>
-    <svg class="bat bat-one" viewBox="0 0 100 48"><path d="M50 16 43 8 41 16C28 3 13 5 1 15c13-1 16 7 17 13 5-6 13-5 16 4 4-5 10-4 16 5 6-9 12-10 16-5 3-9 11-10 16-4 1-6 4-14 17-13C87 5 72 3 59 16L57 8Z"/></svg>
-    <svg class="bat bat-two" viewBox="0 0 100 48"><path d="M50 16 43 8 41 16C28 3 13 5 1 15c13-1 16 7 17 13 5-6 13-5 16 4 4-5 10-4 16 5 6-9 12-10 16-5 3-9 11-10 16-4 1-6 4-14 17-13C87 5 72 3 59 16L57 8Z"/></svg>
+  <div class="christmas-decor" aria-hidden="true">
+    <div class="fairy-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="ornament ornament-left">✦</span>
+    <span class="ornament ornament-right">✦</span>
+    <span class="snowflake snowflake-one">❄</span>
+    <span class="snowflake snowflake-two">❄</span>
   </div>
 
   <div id="wrapper">
     <header id="header">
-      <div class="season-greeting">✦ &nbsp; Happy Halloween &nbsp; ✦</div>
+      <div class="season-greeting">✦ &nbsp; Merry Christmas &nbsp; ✦</div>
       <div class="icon">
+        <svg class="santa-hat" viewBox="0 0 120 80" aria-hidden="true"><path d="M15 64Q35-5 76 12Q100 18 103 43L87 43Q76 30 67 33L88 64Z" fill="#bd4054"/><path d="M15 64Q50 53 88 64" stroke="#fff4e4" stroke-width="17" stroke-linecap="round"/><circle cx="103" cy="43" r="11" fill="#fff4e4"/></svg>
         <img
           src="assets/images/avatar-176.webp"
           alt="Lonivxy"
@@ -147,8 +149,18 @@
       </nav>
     </header>
 
+    <section class="christmas-corner" aria-label="Christmas wishes">
+      <div class="tree-scene" aria-hidden="true">
+        <svg viewBox="0 0 240 240"><ellipse cx="120" cy="220" rx="100" ry="12" fill="#d2eee3" opacity=".15"/><path d="M111 180h18v38h-18" fill="#ad7952"/><path d="M120 25 78 92h22l-43 57h28l-40 54h150l-40-54h28l-43-57h22Z" fill="#23785d"/><path d="m120 42-30 49h19l-34 55h25l-34 47" fill="none" stroke="#9ad0b1" stroke-width="4" opacity=".6"/><path d="M85 101q34 24 64 17M72 158q48 28 98 14" fill="none" stroke="#f2cc85" stroke-width="4"/><g fill="#ef8896"><circle cx="113" cy="83" r="6"/><circle cx="137" cy="143" r="7"/><circle cx="94" cy="177" r="7"/></g><g fill="#ffe6a4"><circle cx="103" cy="132" r="5"/><circle cx="148" cy="185" r="5"/><path d="m120 10 5 12 14 1-11 9 4 13-12-7-12 7 4-13-11-9 14-1Z"/></g><rect x="34" y="192" width="39" height="29" rx="3" fill="#bd4054"/><path d="M53 192v29M34 201h39" stroke="#ffe2a6" stroke-width="5"/><rect x="169" y="185" width="37" height="36" rx="3" fill="#e4c183"/><path d="M187 185v36M169 197h37" stroke="#af4156" stroke-width="5"/></svg>
+      </div>
+      <p class="christmas-eyebrow">DECEMBER 25 · MY FAVOURITE DAY</p>
+      <h2>A little Christmas magic.</h2>
+      <p id="christmas-countdown">Counting down to Christmas ✦</p>
+      <button id="open-gift" type="button" hidden>🎁 Open a little gift</button>
+      <p id="gift-message" role="status">Warm lights, cozy nights, and a little extra joy.</p>
+    </section>
     <footer id="footer">
-      <div class="pumpkin" aria-hidden="true">🎃 <span>trick or treat</span> 🎃</div>
+      <div class="christmas-wish">🎄 <span>may your days be merry &amp; bright</span> 🎄</div>
       <p class="copyright">© 2024 - <span id="year">2026</span> Lonivxy.</p>
       <p class="copyright">
         "I leave pieces of myself in every silence, hoping someone will hear them."
@@ -157,8 +169,9 @@
   </div>
 
   <script src="assets/js/site.js?v=20261019c"></script>
-  <script src="assets/js/sakura.js?v=20261019c"></script>
+  <script src="assets/js/sakura.js?v=20261107"></script>
   <script src="assets/js/wallpaper.js?v=20261019c"></script>
   <script src="assets/js/widgets.js?v=20261019c"></script>
+  <script src="assets/js/christmas.js?v=20261107e"></script>
 </body>
 </html>
