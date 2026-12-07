@@ -1,22 +1,4 @@
 (function () {
-  var countdown = document.getElementById('christmas-countdown');
-  function updateChristmas() {
-    if (!countdown) return;
-    var now = new Date();
-    if (now.getMonth() === 11 && now.getDate() === 25) {
-      countdown.textContent = 'It\u2019s my favourite day. Merry Christmas!';
-      return;
-    }
-    var target = new Date(now.getFullYear(), 11, 25);
-    if (now > target) target.setFullYear(target.getFullYear() + 1);
-    var days = Math.ceil((target - now) / 86400000);
-    countdown.textContent = days + (days === 1 ? ' sleep' : ' sleeps') + ' until Christmas';
-  }
-  updateChristmas();
-  setInterval(updateChristmas, 60000);
-})();
-
-(function () {
   var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var snow = document.createElement('div');
   snow.className = 'christmas-snow';
