@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="assets/css/main.css?v=20261019c" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261019c" />
 
-  <link rel="stylesheet" href="assets/css/christmas.css?v=20261107h" />
+  <link rel="stylesheet" href="assets/css/christmas.css?v=20261207a" />
 
   <noscript>
     <link rel="stylesheet" href="assets/css/noscript.css?v=20261019c" />
@@ -149,15 +149,62 @@
       </nav>
     </header>
 
-    <section class="christmas-corner" aria-label="Christmas wishes">
-      <div class="tree-scene" aria-hidden="true">
-        <svg viewBox="0 0 240 240"><ellipse cx="120" cy="220" rx="100" ry="12" fill="#d2eee3" opacity=".15"/><path d="M111 180h18v38h-18" fill="#ad7952"/><path d="M120 25 78 92h22l-43 57h28l-40 54h150l-40-54h28l-43-57h22Z" fill="#23785d"/><path d="m120 42-30 49h19l-34 55h25l-34 47" fill="none" stroke="#9ad0b1" stroke-width="4" opacity=".6"/><path d="M85 101q34 24 64 17M72 158q48 28 98 14" fill="none" stroke="#f2cc85" stroke-width="4"/><g fill="#ef8896"><circle cx="113" cy="83" r="6"/><circle cx="137" cy="143" r="7"/><circle cx="94" cy="177" r="7"/></g><g fill="#ffe6a4"><circle cx="103" cy="132" r="5"/><circle cx="148" cy="185" r="5"/><path d="m120 10 5 12 14 1-11 9 4 13-12-7-12 7 4-13-11-9 14-1Z"/></g><rect x="34" y="192" width="39" height="29" rx="3" fill="#bd4054"/><path d="M53 192v29M34 201h39" stroke="#ffe2a6" stroke-width="5"/><rect x="169" y="185" width="37" height="36" rx="3" fill="#e4c183"/><path d="M187 185v36M169 197h37" stroke="#af4156" stroke-width="5"/></svg>
+    <section class="christmas-corner" aria-label="Interactive Christmas tree">
+      <div class="tree-scene">
+        <svg id="christmas-tree-svg" viewBox="0 0 240 240" role="img" aria-label="Interactive Christmas tree — click branches to hang ornaments, click the star for lights, or click the gifts">
+          <defs>
+            <radialGradient id="star-halo-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe6a4" stop-opacity="0.75" />
+              <stop offset="60%" stop-color="#f2cc85" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#f2cc85" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <ellipse cx="120" cy="220" rx="100" ry="12" fill="#d2eee3" opacity=".15" />
+          <g id="tree-body">
+            <path d="M111 180h18v38h-18" fill="#ad7952" />
+            <path id="tree-foliage" class="tree-foliage" d="M120 25 78 92h22l-43 57h28l-40 54h150l-40-54h28l-43-57h22Z" fill="#23785d" />
+            <path d="m120 42-30 49h19l-34 55h25l-34 47" fill="none" stroke="#9ad0b1" stroke-width="4" opacity=".6" pointer-events="none" />
+            <path class="tree-garland" d="M85 101q34 24 64 17M72 158q48 28 98 14" fill="none" stroke="#f2cc85" stroke-width="4" pointer-events="none" />
+            <g class="tree-lights" pointer-events="none">
+              <circle class="bulb b1" cx="95" cy="108" r="3.5" />
+              <circle class="bulb b2" cx="116" cy="117" r="3.5" />
+              <circle class="bulb b3" cx="138" cy="119" r="3.5" />
+              <circle class="bulb b1" cx="84" cy="164" r="3.5" />
+              <circle class="bulb b2" cx="109" cy="173" r="3.5" />
+              <circle class="bulb b3" cx="136" cy="175" r="3.5" />
+              <circle class="bulb b1" cx="160" cy="173" r="3.5" />
+            </g>
+            <g fill="#ef8896" pointer-events="none"><circle cx="113" cy="83" r="6" /><circle cx="137" cy="143" r="7" /><circle cx="94" cy="177" r="7" /></g>
+            <g fill="#ffe6a4" pointer-events="none"><circle cx="103" cy="132" r="5" /><circle cx="148" cy="185" r="5" /></g>
+            <g id="user-ornaments" pointer-events="none"></g>
+            <g id="tree-star" class="tree-star" role="button" tabindex="0" aria-label="Toggle Christmas tree lights">
+              <circle class="star-halo" cx="120" cy="27" r="24" fill="url(#star-halo-grad)" />
+              <path d="m120 10 5 12 14 1-11 9 4 13-12-7-12 7 4-13-11-9 14-1Z" fill="#ffe6a4" />
+            </g>
+          </g>
+          <g class="tree-gifts">
+            <g class="gift-box" id="gift-left" role="button" tabindex="0" aria-label="Open left gift sparkle">
+              <rect x="34" y="192" width="39" height="29" rx="3" fill="#bd4054" />
+              <path d="M53 192v29M34 201h39" stroke="#ffe2a6" stroke-width="5" />
+            </g>
+            <g class="gift-box" id="gift-right" role="button" tabindex="0" aria-label="Open right gift sparkle">
+              <rect x="169" y="185" width="37" height="36" rx="3" fill="#e4c183" />
+              <path d="M187 185v36M169 197h37" stroke="#af4156" stroke-width="5" />
+            </g>
+          </g>
+          <g id="tree-sparkles" pointer-events="none"></g>
+        </svg>
       </div>
       <p class="christmas-eyebrow">DECEMBER 25 · MY FAVOURITE DAY</p>
       <h2>A little Christmas magic.</h2>
       <p id="christmas-countdown">Counting down to Christmas ✦</p>
-      <button id="open-gift" type="button" hidden>🎁 Open a little gift</button>
-      <p id="gift-message" role="status">Warm lights, cozy nights, and a little extra joy.</p>
+      <div class="christmas-actions" id="christmas-actions" hidden>
+        <button id="btn-decorate" class="xmas-btn xmas-btn-primary" type="button">🎀 Hang ornament</button>
+        <button id="btn-lights" class="xmas-btn" type="button" aria-pressed="false">✨ Lights: Warm</button>
+        <button id="btn-flurry" class="xmas-btn" type="button">❄️ Snow flurry</button>
+        <button id="btn-clear" class="xmas-btn xmas-btn-ghost" type="button" hidden>↺ Clear</button>
+      </div>
+      <p id="tree-status" role="status">Tap the tree to hang an ornament, or click the star &amp; gifts ✦</p>
     </section>
     <footer id="footer">
       <div class="christmas-wish">🎄 <span>may your days be merry &amp; bright</span> 🎄</div>
@@ -172,6 +219,6 @@
   <script src="assets/js/sakura.js?v=20261107"></script>
   <script src="assets/js/wallpaper.js?v=20261019c"></script>
   <script src="assets/js/widgets.js?v=20261019c"></script>
-  <script src="assets/js/christmas.js?v=20261107e"></script>
+  <script src="assets/js/christmas.js?v=20261207a"></script>
 </body>
 </html>
