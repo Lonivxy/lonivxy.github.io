@@ -27,10 +27,6 @@ html[data-xmas-theme="crown"] #bg-wallpaper::after {
   box-shadow: 0 4px 24px currentColor, 0 0 10px #ffffff;
   opacity: 1 !important;
 }
-.fairy-lights i.is-beat {
-  transform: translateY(2px) scale(1.18);
-  box-shadow: 0 4px 20px currentColor;
-}
 
 html[data-xmas-theme="reindeer"] .fairy-lights { border-top-color: #6b415a; }
 html[data-xmas-theme="reindeer"] .fairy-lights i { background: #fbcfe8; color: #fbcfe8; }
@@ -98,17 +94,6 @@ html[data-xmas-theme="crown"] .glow-grid li a::before { background: rgba(125, 21
 
 @keyframes christmas-glow { to { opacity: .55; box-shadow: 0 2px 6px currentColor; } }
 @keyframes snow-drift { 50% { transform: translateY(-12px) rotate(15deg); } }
-@keyframes globe-shake {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  20% { transform: rotate(-14deg) scale(1.06); }
-  40% { transform: rotate(14deg) scale(1.08); }
-  60% { transform: rotate(-10deg) scale(1.05); }
-  80% { transform: rotate(8deg) scale(1.02); }
-}
-@keyframes eq-dance {
-  0%, 100% { height: 4px; }
-  50% { height: 14px; }
-}
 
 @media screen and (max-width: 736px) {
   .ornament { font-size: 28px; }
@@ -145,7 +130,7 @@ html[data-xmas-theme="crown"] .glow-grid li a::before { background: rgba(125, 21
   #header nav ul.link-grid { grid-template-rows: auto; }
 }
 
-/* Snowfall CSS layer + FX canvas */
+/* Snowfall CSS layer + Fireworks canvas */
 .christmas-snow { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
 .christmas-snow i {
   position: absolute; top: -12px; left: var(--x);
@@ -164,179 +149,10 @@ html[data-xmas-theme="crown"] .glow-grid li a::before { background: rgba(125, 21
   pointer-events: none;
 }
 
-/* Bottom floating dock: Snow Globe + Music Box */
-.xmas-dock {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 18px;
-  z-index: 50;
-  padding: 0 18px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  pointer-events: none;
-}
-.xmas-globe-btn,
-.xmas-music-pill {
-  pointer-events: auto;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  background: rgba(18, 28, 30, 0.58);
-  border: 1px solid rgba(255, 240, 217, 0.25);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-.xmas-globe-btn {
-  position: relative;
-  width: 54px;
-  height: 54px;
-  padding: 5px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: none;
-  color: #fff !important;
-  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-}
-.xmas-globe-btn:hover {
-  transform: translateY(-2px) scale(1.06);
-  border-color: rgba(255, 230, 164, 0.7);
-  background: rgba(24, 44, 42, 0.72);
-}
-.xmas-globe-btn.is-shaking {
-  animation: globe-shake 0.55s ease-in-out;
-}
-.xmas-globe-btn .globe-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.xmas-tooltip {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 8px);
-  white-space: nowrap;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(14, 18, 26, 0.85);
-  border: 1px solid rgba(255, 240, 217, 0.22);
-  color: #ffe6b7;
-  font-size: 0.7rem;
-  font-weight: 500;
-  opacity: 0;
-  transform: translateY(4px);
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-.xmas-globe-btn:hover .xmas-tooltip,
-.xmas-globe-btn:focus-visible .xmas-tooltip {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.xmas-music-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 8px;
-  border-radius: 999px;
-  color: #fff0d9;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
-}
-.xmas-music-pill.is-playing {
-  border-color: rgba(255, 224, 160, 0.6);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 224, 160, 0.18);
-}
-.music-toggle {
-  width: 34px;
-  height: 34px;
-  min-width: 34px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 230, 164, 0.55);
-  background: #f4dca4;
-  color: #1f3329 !important;
-  box-shadow: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  letter-spacing: 0;
-  font-size: 0.72rem;
-  text-transform: none;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-.music-toggle:hover {
-  background: #fff0cd;
-  transform: scale(1.06);
-}
-.music-icon-pause { display: none; font-size: 0.62rem; letter-spacing: -1px; }
-.music-icon-play { margin-left: 2px; }
-.xmas-music-pill.is-playing .music-icon-play { display: none; }
-.xmas-music-pill.is-playing .music-icon-pause { display: inline; }
-
-.music-meta {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-  text-align: left;
-  min-width: 0;
-}
-.music-title {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #fff0d9;
-  white-space: nowrap;
-}
-.music-sub {
-  font-size: 0.66rem;
-  color: #bdebd6;
-  white-space: nowrap;
-}
-.music-eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2.5px;
-  height: 15px;
-  margin-left: 2px;
-}
-.music-eq i {
-  display: block;
-  width: 2.5px;
-  height: 4px;
-  border-radius: 2px;
-  background: #ffe6a4;
-  opacity: 0.55;
-}
-.xmas-music-pill.is-playing .music-eq i {
-  opacity: 0.95;
-  animation: eq-dance 0.85s ease-in-out infinite;
-}
-.xmas-music-pill.is-playing .music-eq i:nth-child(2) { animation-delay: -0.2s; }
-.xmas-music-pill.is-playing .music-eq i:nth-child(3) { animation-delay: -0.45s; }
-.xmas-music-pill.is-playing .music-eq i:nth-child(4) { animation-delay: -0.65s; }
-
-@media screen and (max-width: 600px) {
-  #wrapper { padding-bottom: 5rem; }
-  .xmas-dock { bottom: 12px; padding: 0 12px; }
-  .xmas-globe-btn { width: 46px; height: 46px; }
-  .xmas-music-pill { padding: 6px 11px 6px 7px; gap: 8px; max-width: calc(100vw - 82px); }
-  .music-toggle { width: 30px; height: 30px; min-width: 30px; }
-  .music-title { font-size: 0.72rem; }
-  .music-sub { font-size: 0.62rem; }
-  .xmas-tooltip { display: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .fairy-lights i,
   .snowflake,
-  .christmas-snow,
-  .xmas-globe-btn.is-shaking,
-  .xmas-music-pill.is-playing .music-eq i {
+  .christmas-snow {
     animation: none !important;
   }
   .christmas-snow { display: none; }

@@ -24,7 +24,6 @@
   /* ============================================================
    * 1. Top Fairy Lights -> Playable Music-Box Chime Strings
    * ============================================================ */
-  // Jingle Bells chorus + festive sparkle notes across the 20 bulbs
   var BULB_NOTES = [
     659.25, 659.25, 659.25, 659.25, 659.25, 659.25,
     659.25, 783.99, 523.25, 587.33, 659.25,
@@ -69,11 +68,13 @@
 
   var bulbs = document.querySelectorAll('.fairy-lights i');
   bulbs.forEach(function (bulb, idx) {
+    var chimeTimer = null;
     var triggerBulb = function (allowCreate) {
       bulb.classList.remove('is-chimed');
       void bulb.offsetWidth;
       bulb.classList.add('is-chimed');
-      setTimeout(function () { bulb.classList.remove('is-chimed'); }, 360);
+      if (chimeTimer) clearTimeout(chimeTimer);
+      chimeTimer = setTimeout(function () { bulb.classList.remove('is-chimed'); }, 360);
       if (allowCreate) {
         playBellNote(BULB_NOTES[idx % BULB_NOTES.length]);
       } else if (audioCtx && audioCtx.state === 'running') {
@@ -88,87 +89,10 @@
   });
 
   /* ============================================================
-   * 2. Mini Christmas Music Box (User-Uploaded Track + Beat Sync)
-   * ============================================================ */
-  var musicPill = document.getElementById('xmas-music-pill');
-  var musicToggle = document.getElementById('xmas-music-toggle');
-  var musicStatus = document.getElementById('xmas-music-status');
-  var audioEl = document.getElementById('xmas-audio');
-  var analyser = null;
-  var freqData = null;
-  var mediaSourceConnected = false;
-
-  function formatTime(sec) {
-    if (!isFinite(sec) || sec < 0) return '0:00';
-    var m = Math.floor(sec / 60);
-    var s = Math.floor(sec % 60);
-    return m + ':' + (s < 10 ? '0' : '') + s;
-  }
-
-  function setupAnalyser() {
-    if (mediaSourceConnected || !audioEl) return;
-    if (window.location.protocol === 'file:') return;
-    var ctx = getAudioCtx(true);
-    if (!ctx) return;
-    try {
-      var src = ctx.createMediaElementSource(audioEl);
-      analyser = ctx.createAnalyser();
-      analyser.fftSize = 64;
-      freqData = new Uint8Array(analyser.frequencyBinCount);
-      src.connect(analyser);
-      analyser.connect(ctx.destination);
-      mediaSourceConnected = true;
-    } catch (e) {
-      analyser = null;
-    }
-  }
-
-  function updateMusicUI() {
-    if (!musicPill || !musicToggle || !audioEl) return;
-    var playing = !audioEl.paused;
-    musicPill.classList.toggle('is-playing', playing);
-    musicToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    musicToggle.setAttribute('aria-label', playing ? 'Pause Christmas music' : 'Play Christmas music');
-    if (musicStatus) {
-      if (playing) {
-        var dur = isFinite(audioEl.duration) ? ' / ' + formatTime(audioEl.duration) : '';
-        musicStatus.textContent = formatTime(audioEl.currentTime) + dur;
-      } else {
-        musicStatus.textContent = audioEl.currentTime > 0 ? 'Paused · ' + formatTime(audioEl.currentTime) : 'Tap to play ✦';
-      }
-    }
-  }
-
-  if (musicToggle && audioEl) {
-    musicToggle.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (audioEl.paused) {
-        setupAnalyser();
-        var p = audioEl.play();
-        if (p && p.catch) {
-          p.catch(function () {
-            if (musicStatus) musicStatus.textContent = 'Tap again to allow audio';
-          });
-        }
-      } else {
-        audioEl.pause();
-      }
-      updateMusicUI();
-    });
-    audioEl.addEventListener('play', updateMusicUI);
-    audioEl.addEventListener('pause', updateMusicUI);
-    audioEl.addEventListener('timeupdate', updateMusicUI);
-    audioEl.addEventListener('loadedmetadata', updateMusicUI);
-  }
-
-  /* ============================================================
-   * 3 & 4. Interactive Canvas: Snow Globe, Frost Mist & Fireworks
+   * 4. Christmas Night-Sky Fireworks
    * ============================================================ */
   var fxCanvas = document.getElementById('xmas-fx');
   var fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
-  var frostCanvas = document.createElement('canvas');
-  var frostCtx = frostCanvas.getContext('2d');
-
   var W = window.innerWidth;
   var H = window.innerHeight;
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -181,18 +105,11 @@
       fxCanvas.width = Math.floor(W * dpr);
       fxCanvas.height = Math.floor(H * dpr);
     }
-    frostCanvas.width = W;
-    frostCanvas.height = H;
   }
   resizeFx();
   window.addEventListener('resize', resizeFx);
 
-  var frostAlpha = 0;
-  var windX = 0;
-  var targetWindX = 0;
-  var lastPointerX = W / 2;
   var fireworks = [];
-  var globeFlakes = [];
   var FX_COLORS = ['#ffe6a4', '#ef8896', '#9edfc3', '#d8b4fe', '#a5f3fc', '#ffffff'];
 
   function spawnFirework(x, y, count) {
@@ -215,91 +132,11 @@
     }
   }
 
-  function triggerFrostMist() {
-    if (!frostCtx || motion.matches) return;
-    frostAlpha = 0.72;
-    frostCtx.clearRect(0, 0, W, H);
-    var grad = frostCtx.createRadialGradient(
-      W / 2, H / 2, Math.min(W, H) * 0.28,
-      W / 2, H / 2, Math.max(W, H) * 0.72
-    );
-    grad.addColorStop(0, 'rgba(220, 246, 255, 0)');
-    grad.addColorStop(0.65, 'rgba(210, 240, 255, 0.22)');
-    grad.addColorStop(1, 'rgba(235, 250, 255, 0.55)');
-    frostCtx.fillStyle = grad;
-    frostCtx.fillRect(0, 0, W, H);
-
-    // Delicate frost crystals along edges
-    frostCtx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-    for (var i = 0; i < 90; i++) {
-      var fx = Math.random() * W;
-      var fy = Math.random() * H;
-      var distFromCenter = Math.hypot((fx - W / 2) / (W / 2), (fy - H / 2) / (H / 2));
-      if (distFromCenter < 0.55) continue;
-      frostCtx.beginPath();
-      frostCtx.arc(fx, fy, 1 + Math.random() * 2.5, 0, Math.PI * 2);
-      frostCtx.fill();
-    }
-  }
-
-  function wipeFrost(x, y) {
-    if (!frostCtx || frostAlpha <= 0.02) return;
-    frostCtx.save();
-    frostCtx.globalCompositeOperation = 'destination-out';
-    var r = frostCtx.createRadialGradient(x, y, 8, x, y, 68);
-    r.addColorStop(0, 'rgba(0,0,0,1)');
-    r.addColorStop(1, 'rgba(0,0,0,0)');
-    frostCtx.fillStyle = r;
-    frostCtx.beginPath();
-    frostCtx.arc(x, y, 68, 0, Math.PI * 2);
-    frostCtx.fill();
-    frostCtx.restore();
-  }
-
-  function spawnGlobeSwirl() {
-    if (motion.matches) return;
-    for (var i = 0; i < 65; i++) {
-      globeFlakes.push({
-        x: Math.random() * W,
-        y: -10 - Math.random() * (H * 0.35),
-        vx: (Math.random() - 0.5) * 2.4,
-        vy: 1.8 + Math.random() * 2.8,
-        r: 1.8 + Math.random() * 3.2,
-        alpha: 0.65 + Math.random() * 0.35,
-        wobble: Math.random() * Math.PI * 2
-      });
-    }
-  }
-
-  document.addEventListener('pointermove', function (e) {
-    var dx = e.clientX - lastPointerX;
-    lastPointerX = e.clientX;
-    targetWindX = Math.max(-2.2, Math.min(2.2, dx * 0.08));
-    wipeFrost(e.clientX, e.clientY);
-  }, { passive: true });
-
-  // Snow Globe click
-  var globeBtn = document.getElementById('xmas-globe');
-  if (globeBtn) {
-    globeBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      globeBtn.classList.remove('is-shaking');
-      void globeBtn.offsetWidth;
-      globeBtn.classList.add('is-shaking');
-      setTimeout(function () { globeBtn.classList.remove('is-shaking'); }, 600);
-      spawnGlobeSwirl();
-      triggerFrostMist();
-      playBellNote(1046.5);
-    });
-  }
-
-  // Click empty backdrop -> launch firework
   document.addEventListener('click', function (e) {
-    if (e.target.closest('a, button, [role="button"], .fairy-lights, .xmas-dock, input')) return;
+    if (e.target.closest('a, button, [role="button"], .fairy-lights, input')) return;
     spawnFirework(e.clientX, e.clientY, 36);
   });
 
-  // Season greeting click -> 3-volley celebration fireworks
   var greetingEl = document.querySelector('.season-greeting');
   if (greetingEl) {
     var fireGreeting = function (e) {
@@ -321,34 +158,10 @@
     });
   }
 
-  var beatTick = 0;
   function animateFx() {
     requestAnimationFrame(animateFx);
     if (!fxCtx) return;
-
-    // Beat sync with music box
-    if (audioEl && !audioEl.paused && bulbs.length) {
-      var energy = 0;
-      if (analyser && freqData) {
-        analyser.getByteFrequencyData(freqData);
-        for (var b = 0; b < 8; b++) energy += freqData[b];
-        energy /= (8 * 255);
-      } else {
-        beatTick += 0.09;
-        energy = (Math.sin(beatTick * 2) + 1) * 0.35;
-      }
-      var active = energy > 0.42;
-      for (var bi = 0; bi < bulbs.length; bi++) {
-        bulbs[bi].classList.toggle('is-beat', active && (bi + Math.floor(performance.now() / 220)) % 3 === 0);
-      }
-    } else if (bulbs.length) {
-      for (var bj = 0; bj < bulbs.length; bj++) {
-        bulbs[bj].classList.remove('is-beat');
-      }
-    }
-
-    var hasFx = fireworks.length > 0 || globeFlakes.length > 0 || frostAlpha > 0.01;
-    if (!hasFx) {
+    if (fireworks.length === 0) {
       fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
       return;
     }
@@ -357,33 +170,6 @@
     fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     fxCtx.clearRect(0, 0, W, H);
 
-    // Draw frost mist edge vignette
-    if (frostAlpha > 0.01) {
-      fxCtx.globalAlpha = frostAlpha;
-      fxCtx.drawImage(frostCanvas, 0, 0, W, H);
-      frostAlpha = Math.max(0, frostAlpha - 0.0018);
-    }
-
-    // Wind-driven snow globe flakes
-    windX += (targetWindX - windX) * 0.08;
-    targetWindX *= 0.94;
-    for (var s = globeFlakes.length - 1; s >= 0; s--) {
-      var fl = globeFlakes[s];
-      fl.wobble += 0.05;
-      fl.x += fl.vx + windX + Math.sin(fl.wobble) * 0.55;
-      fl.y += fl.vy;
-      if (fl.y > H + 12) {
-        globeFlakes.splice(s, 1);
-        continue;
-      }
-      fxCtx.globalAlpha = fl.alpha;
-      fxCtx.fillStyle = '#ffffff';
-      fxCtx.beginPath();
-      fxCtx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
-      fxCtx.fill();
-    }
-
-    // Fireworks particles
     for (var i = fireworks.length - 1; i >= 0; i--) {
       var p = fireworks[i];
       p.x += p.vx;
