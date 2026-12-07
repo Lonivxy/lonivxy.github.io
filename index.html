@@ -55,7 +55,7 @@
   <link rel="stylesheet" href="assets/css/main.css?v=20261019c" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261019c" />
 
-  <link rel="stylesheet" href="assets/css/christmas.css?v=20261207c" />
+  <link rel="stylesheet" href="assets/css/christmas.css?v=20261207d" />
 
   <noscript>
     <link rel="stylesheet" href="assets/css/noscript.css?v=20261019c" />
@@ -73,6 +73,7 @@
   <div id="cursor"></div>
   <canvas id="trail"></canvas>
   <canvas id="sakura"></canvas>
+  <canvas id="xmas-fx" aria-hidden="true"></canvas>
 
   <div class="christmas-decor" aria-hidden="true">
     <div class="fairy-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -84,9 +85,11 @@
 
   <div id="wrapper">
     <header id="header">
-      <div class="season-greeting">✦ &nbsp; Merry Christmas &nbsp; ✦</div>
-      <div class="icon">
-        <svg class="santa-hat" viewBox="0 0 120 80" aria-hidden="true"><path d="M15 64Q35-5 76 12Q100 18 103 43L87 43Q76 30 67 33L88 64Z" fill="#bd4054"/><path d="M15 64Q50 53 88 64" stroke="#fff4e4" stroke-width="17" stroke-linecap="round"/><circle cx="103" cy="43" r="11" fill="#fff4e4"/></svg>
+      <div class="season-greeting" role="button" tabindex="0" title="Click for Christmas fireworks ✦" aria-label="Launch Christmas fireworks">✦ &nbsp; Merry Christmas &nbsp; ✦</div>
+      <div class="icon" id="avatar-dressup" role="button" tabindex="0" title="Click to switch holiday look &amp; theme ✦" aria-label="Switch holiday accessory and page theme">
+        <svg class="avatar-hat hat-santa" viewBox="0 0 120 80" aria-hidden="true"><path d="M15 64Q35-5 76 12Q100 18 103 43L87 43Q76 30 67 33L88 64Z" fill="#bd4054"/><path d="M15 64Q50 53 88 64" stroke="#fff4e4" stroke-width="17" stroke-linecap="round"/><circle cx="103" cy="43" r="11" fill="#fff4e4"/></svg>
+        <svg class="avatar-hat hat-reindeer" viewBox="0 0 140 80" aria-hidden="true"><path d="M36 68C28 45 18 32 10 16M25 41C14 38 9 30 7 22M31 51C42 44 48 36 50 26" stroke="#c89666" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M104 68C112 45 122 32 130 16M115 41C126 38 131 30 133 22M109 51C98 44 92 36 90 26" stroke="#c89666" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M32 68Q70 53 108 68" stroke="#ef8896" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="44" cy="60" r="6" fill="#ffdf9a"/><circle cx="96" cy="60" r="6" fill="#9edfc3"/></svg>
+        <svg class="avatar-hat hat-crown" viewBox="0 0 120 72" aria-hidden="true"><path d="M18 58 24 22 44 40 60 10 76 40 96 22 102 58Z" fill="#b7ebff" fill-opacity=".85" stroke="#eefaff" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="10" r="5" fill="#ffffff"/><circle cx="24" cy="22" r="4" fill="#d8b4fe"/><circle cx="96" cy="22" r="4" fill="#fbcfe8"/><circle cx="60" cy="42" r="4.5" fill="#ffe6a4"/></svg>
         <img
           src="assets/images/avatar-176.webp"
           alt="Lonivxy"
@@ -158,10 +161,45 @@
     </footer>
   </div>
 
+  <div class="xmas-dock" id="xmas-dock">
+    <button type="button" class="xmas-globe-btn" id="xmas-globe" aria-label="Shake snow globe and release winter frost">
+      <svg class="globe-svg" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <radialGradient id="globe-glass" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48" />
+            <stop offset="55%" stop-color="#a5f3fc" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#143e35" stop-opacity="0.55" />
+          </radialGradient>
+        </defs>
+        <circle cx="24" cy="21" r="16" fill="url(#globe-glass)" stroke="rgba(255,240,217,0.55)" stroke-width="1.4" />
+        <path d="M24 11 18 20h3l-4 7h14l-4-7h3Z" fill="#349976" />
+        <circle cx="24" cy="10" r="1.6" fill="#ffe6a4" />
+        <circle cx="16" cy="17" r="1" fill="#ffffff" opacity="0.8" />
+        <circle cx="31" cy="15" r="1.1" fill="#ffffff" opacity="0.85" />
+        <circle cx="29" cy="24" r="0.9" fill="#fbcfe8" opacity="0.85" />
+        <path d="M13 36h22l-2 6H15Z" fill="#b88b46" stroke="rgba(255,230,183,0.6)" stroke-width="1" />
+      </svg>
+      <span class="xmas-tooltip" aria-hidden="true">Shake Snow Globe</span>
+    </button>
+
+    <div class="xmas-music-pill" id="xmas-music-pill" role="region" aria-label="Christmas music box">
+      <button type="button" class="music-toggle" id="xmas-music-toggle" aria-label="Play Christmas music" aria-pressed="false">
+        <span class="music-icon-play" aria-hidden="true">▶</span>
+        <span class="music-icon-pause" aria-hidden="true">❚❚</span>
+      </button>
+      <div class="music-meta">
+        <span class="music-title">Christmas Music Box</span>
+        <span class="music-sub" id="xmas-music-status">Tap to play ✦</span>
+      </div>
+      <div class="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <audio id="xmas-audio" src="assets/audio/christmas-bgm.mp3" preload="none" loop></audio>
+    </div>
+  </div>
+
   <script src="assets/js/site.js?v=20261019c"></script>
   <script src="assets/js/sakura.js?v=20261107"></script>
   <script src="assets/js/wallpaper.js?v=20261019c"></script>
   <script src="assets/js/widgets.js?v=20261019c"></script>
-  <script src="assets/js/christmas.js?v=20261207c"></script>
+  <script src="assets/js/christmas.js?v=20261207d"></script>
 </body>
 </html>
